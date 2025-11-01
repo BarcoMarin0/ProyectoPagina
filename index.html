@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRutas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 4L4 10V20C4 25.5228 9.37258 28 16 28C22.6274 28 28 25.5228 28 20V10L16 4Z" fill="#10b981"/>
+                    <path d="M16 12V22M12 16L16 20L20 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>EcoRutas</span>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#problema" class="nav-link">Problema</a></li>
+                <li><a href="#solucion" class="nav-link">Solución</a></li>
+                <li><a href="#mockups" class="nav-link">Sistema</a></li>
+                <li><a href="#contacto" class="nav-link cta-btn">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content container">
+            <div class="hero-text">
+                <span class="hero-badge">Innovación en gestión de residuos</span>
+                <h1 class="hero-title">
+                    Optimiza las rutas de recolección de residuos
+                </h1>
+                <p class="hero-description">
+                    Sistema digital diseñado para Yumbo, que reduce costos operativos hasta en 30%, mejora la cobertura del servicio y facilita el cumplimiento normativo.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#mockups" class="btn btn-primary">Ver sistema</a>
+                    <a href="#problema" class="btn btn-secondary">Conocer más</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">30%</div>
+                        <div class="stat-label">Reducción de costos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Cobertura mejorada</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Monitoreo continuo</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card card-1">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/>
+                            <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/>
+                        </svg>
+                    </div>
+                    <h4>Rutas optimizadas</h4>
+                    <p>Algoritmos inteligentes</p>
+                </div>
+                <div class="hero-card card-2">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h18v18h-18z"/>
+                            <path d="M3 9l18 0"/>
+                            <path d="M9 3l0 18"/>
+                        </svg>
+                    </div>
+                    <h4>Cobertura total</h4>
+                    <p>Todos los sectores</p>
+                </div>
+                <div class="hero-card card-3">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/>
+                            <path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/>
+                            <path d="M9 14l2 2l4 -4"/>
+                        </svg>
+                    </div>
+                    <h4>Cumplimiento</h4>
+                    <p>Normativa vigente</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problema Section -->
+    <section class="problema" id="problema">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">El desafío</span>
+                <h2 class="section-title">Árbol del problema</h2>
+                <p class="section-description">Análisis de la situación actual en la recolección de residuos sólidos</p>
+            </div>
+            
+            <div class="arbol-container">
+                <!-- Efectos -->
+                <div class="arbol-nivel efectos">
+                    <h3 class="nivel-title">Efectos</h3>
+                    <div class="arbol-items">
+                        <div class="arbol-item efecto">
+                            <div class="item-icon">↑</div>
+                            <p>Altos costos operativos y desperdicio de combustible</p>
+                        </div>
+                        <div class="arbol-item efecto">
+                            <div class="item-icon">↑</div>
+                            <p>Cobertura irregular del servicio en diferentes sectores</p>
+                        </div>
+                        <div class="arbol-item efecto">
+                            <div class="item-icon">↑</div>
+                            <p>Acumulación de basuras en vías públicas</p>
+                        </div>
+                        <div class="arbol-item efecto">
+                            <div class="item-icon">↑</div>
+                            <p>Incumplimiento de normatividad ambiental</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problema central -->
+                <div class="arbol-nivel problema-central">
+                    <div class="problema-box">
+                        <h3>Problema Central</h3>
+                        <p>Ineficiencia en el diseño de rutas de recolección de residuos sólidos que genera múltiples problemáticas operativas, económicas y ambientales</p>
+                    </div>
+                </div>
+
+                <!-- Causas -->
+                <div class="arbol-nivel causas">
+                    <h3 class="nivel-title">Causas</h3>
+                    <div class="arbol-items">
+                        <div class="arbol-item causa">
+                            <div class="item-icon">↓</div>
+                            <p>Diseño empírico de rutas sin herramientas tecnológicas</p>
+                        </div>
+                        <div class="arbol-item causa">
+                            <div class="item-icon">↓</div>
+                            <p>Falta de actualización cartográfica y territorial</p>
+                        </div>
+                        <div class="arbol-item causa">
+                            <div class="item-icon">↓</div>
+                            <p>Ausencia de sistemas de monitoreo y trazabilidad</p>
+                        </div>
+                        <div class="arbol-item causa">
+                            <div class="item-icon">↓</div>
+                            <p>Crecimiento urbano desordenado e informalidad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contexto normativo -->
+            <div class="normativa-box">
+                <h3>Marco normativo colombiano</h3>
+                <div class="normativa-items">
+                    <div class="normativa-item">
+                        <strong>Decreto 2981/2013</strong>
+                        <span>Prestación del servicio de aseo público</span>
+                    </div>
+                    <div class="normativa-item">
+                        <strong>Resolución CRA 720/2015</strong>
+                        <span>Frecuencias por estrato socioeconómico</span>
+                    </div>
+                    <div class="normativa-item">
+                        <strong>Resolución 1407/2018</strong>
+                        <span>Economía circular y aprovechamiento</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solución Section -->
+    <section class="solucion" id="solucion">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">La solución</span>
+                <h2 class="section-title">Sistema digital de optimización</h2>
+                <p class="section-description">Objetivos y funcionalidades del sistema EcoRutas</p>
+            </div>
+
+            <div class="objetivo-principal">
+                <h3>Objetivo General</h3>
+                <p>Diseñar un sistema digital para la optimización de rutas de recolección de residuos sólidos en Yumbo, que permita reducir costos operativos, mejorar la cobertura del servicio y facilitar el control y cumplimiento de la normatividad vigente.</p>
+            </div>
+
+            <div class="objetivos-grid">
+                <div class="objetivo-card">
+                    <div class="objetivo-number">01</div>
+                    <h4>Caracterización</h4>
+                    <p>Identificar variables relevantes, restricciones operativas y puntos críticos del servicio actual en Yumbo.</p>
+                    <ul class="objetivo-list">
+                        <li>Análisis territorial</li>
+                        <li>Mapeo de rutas actuales</li>
+                        <li>Identificación de restricciones</li>
+                    </ul>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-number">02</div>
+                    <h4>Optimización logística</h4>
+                    <p>Criterios de optimización considerando normatividad, frecuencias por estrato, capacidad vehicular y separación en la fuente.</p>
+                    <ul class="objetivo-list">
+                        <li>Algoritmos de optimización</li>
+                        <li>Cumplimiento normativo</li>
+                        <li>Rutas diferenciadas</li>
+                    </ul>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-number">03</div>
+                    <h4>Arquitectura del sistema</h4>
+                    <p>Módulos de captura territorial, optimización de rutas, visualización geográfica y reportes de cumplimiento.</p>
+                    <ul class="objetivo-list">
+                        <li>Captura de datos</li>
+                        <li>Visualización georreferenciada</li>
+                        <li>Generación de reportes</li>
+                    </ul>
+                </div>
+
+                <div class="objetivo-card">
+                    <div class="objetivo-number">04</div>
+                    <h4>Prototipos funcionales</h4>
+                    <p>Interfaces de planificación, visualización, tablero de control operativo y módulo de consulta ciudadana validados con usuarios.</p>
+                    <ul class="objetivo-list">
+                        <li>Interfaz intuitiva</li>
+                        <li>Tablero de control</li>
+                        <li>Portal ciudadano</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mockups Section -->
+    <section class="mockups" id="mockups">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Visualización</span>
+                <h2 class="section-title">Módulos del sistema</h2>
+                <p class="section-description">Interfaces diseñadas para optimizar la gestión de residuos</p>
+            </div>
+
+            <div class="mockups-grid">
+                <a href="planificacion-rutas.html" class="mockup-item" style="text-decoration: none; color: inherit; cursor: pointer;">
+                    <div class="mockup-image">
+                        <div class="mockup-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 3h18v18h-18z"/>
+                                <path d="M3 9l18 0"/>
+                                <path d="M9 3l0 18"/>
+                                <circle cx="14" cy="14" r="3"/>
+                            </svg>
+                            <p>Módulo de planificación</p>
+                        </div>
+                    </div>
+                    <h4>Planificación de rutas</h4>
+                    <p>Diseño inteligente de rutas considerando topografía, restricciones vehiculares y frecuencias por estrato.</p>
+                </a>
+
+                <a href="mapa-georreferenciado.html" class="mockup-item" style="text-decoration: none; color: inherit; cursor: pointer;">
+                    <div class="mockup-image">
+                        <div class="mockup-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/>
+                                <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/>
+                                <path d="M3 12h7m4 0h7"/>
+                            </svg>
+                            <p>Visualización geográfica</p>
+                        </div>
+                    </div>
+                    <h4>Mapa georreferenciado</h4>
+                    <p>Visualización en tiempo real de rutas activas, vehículos y puntos de recolección en el mapa.</p>
+                </a>
+
+                <div class="mockup-item">
+                    <div class="mockup-image">
+                        <div class="mockup-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <path d="M3 9h18"/>
+                                <path d="M9 3v18"/>
+                                <path d="M14 13h3m-3 3h3"/>
+                            </svg>
+                            <p>Tablero de control</p>
+                        </div>
+                    </div>
+                    <h4>Control operativo</h4>
+                    <p>Dashboard con métricas en tiempo real: consumo de combustible, cobertura, tiempos de servicio y KPIs.</p>
+                </div>
+
+                <div class="mockup-item">
+                    <div class="mockup-image">
+                        <div class="mockup-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/>
+                                <path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/>
+                                <path d="M9 17v-5m3 5v-1m3 1v-3"/>
+                            </svg>
+                            <p>Reportes automáticos</p>
+                        </div>
+                    </div>
+                    <h4>Cumplimiento normativo</h4>
+                    <p>Generación automática de reportes para SSPD con evidencias digitales del servicio prestado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios Section -->
+    <section class="beneficios">
+        <div class="container">
+            <div class="beneficios-content">
+                <h2>Beneficios del sistema</h2>
+                <div class="beneficios-grid">
+                    <div class="beneficio-item">
+                        <div class="beneficio-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20m0-20l-7 7m7-7l7 7m-14 6h14"/>
+                            </svg>
+                        </div>
+                        <h4>Reducción de costos</h4>
+                        <p>Hasta 30% menos en combustible y mantenimiento vehicular</p>
+                    </div>
+                    <div class="beneficio-item">
+                        <div class="beneficio-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <h4>Optimización de tiempo</h4>
+                        <p>Jornadas laborales dentro de las 8 horas reglamentarias</p>
+                    </div>
+                    <div class="beneficio-item">
+                        <div class="beneficio-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <h4>Cumplimiento normativo</h4>
+                        <p>Reportes automáticos para entidades de control</p>
+                    </div>
+                    <div class="beneficio-item">
+                        <div class="beneficio-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <h4>Cobertura total</h4>
+                        <p>Todos los sectores con frecuencias adecuadas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <h2>¿Interesado en implementar EcoRutas?</h2>
+                    <p>Contacta con nosotros para una demostración del sistema y conocer cómo puede transformar la gestión de residuos en tu municipio.</p>
+                    <div class="contacto-details">
+                        <div class="detail-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>contacto@ecorutas.co</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                            </svg>
+                            <span>+57 300 123 4567</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>yumbo, Colombia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contacto-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="municipio">Municipio</label>
+                            <input type="text" id="municipio" name="municipio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                    </form>
+                    <div id="form-message" class="form-message"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4L4 10V20C4 25.5228 9.37258 28 16 28C22.6274 28 28 25.5228 28 20V10L16 4Z" fill="#10b981"/>
+                            <path d="M16 12V22M12 16L16 20L20 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>EcoRutas</span>
+                    </div>
+                    <p>Sistema digital de optimización de rutas de recolección de residuos sólidos para Yumbo.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navegación</h4>
+                        <ul>
+                            <li><a href="#inicio">Inicio</a></li>
+                            <li><a href="#problema">Problema</a></li>
+                            <li><a href="#solucion">Solución</a></li>
+                            <li><a href="#mockups">Sistema</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Términos de uso</a></li>
+                            <li><a href="#">Privacidad</a></li>
+                            <li><a href="#">Normatividad</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EcoRutas Yumbo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

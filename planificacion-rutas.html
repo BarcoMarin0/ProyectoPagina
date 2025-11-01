@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación de Rutas | EcoRutas </title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .planificacion-hero {
+            margin-top: 80px;
+            padding: 60px 0 40px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+        }
+        .proceso-container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px var(--shadow);
+            margin-bottom: 40px;
+        }
+        .proceso-step {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 2px dashed var(--border);
+        }
+        .proceso-step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            box-shadow: 0 4px 14px var(--shadow-lg);
+        }
+        .step-content h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+        .step-content p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        .step-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .feature-item {
+            background: var(--primary-ultra-light);
+            padding: 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+        .algoritmo-visual {
+            background: var(--gray-ultralight);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 24px;
+            text-align: center;
+        }
+        .algoritmo-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        .flow-box {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px var(--shadow);
+            font-weight: 600;
+            color: var(--dark);
+            min-width: 140px;
+        }
+        .flow-arrow {
+            font-size: 24px;
+            color: var(--primary);
+        }
+        .criterios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .criterio-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+        .criterio-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .criterio-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .criterio-card ul li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-light);
+        }
+        .criterio-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 24px;
+        }
+        .back-button:hover {
+            background: var(--primary-ultra-light);
+        }
+        .ejemplo-visual {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px var(--shadow);
+            margin-top: 40px;
+        }
+        .ejemplo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 24px;
+        }
+        .antes-despues {
+            text-align: center;
+        }
+        .comparacion-box {
+            background: var(--gray-ultralight);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 16px;
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .comparacion-box.antes {
+            border-left: 4px solid #ef4444;
+        }
+        .comparacion-box.despues {
+            border-left: 4px solid var(--primary);
+        }
+        .comparacion-box h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .comparacion-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .comparacion-stat:last-child {
+            border-bottom: none;
+        }
+        @media (max-width: 768px) {
+            .ejemplo-grid {
+                grid-template-columns: 1fr;
+            }
+            .proceso-step {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 4L4 10V20C4 25.5228 9.37258 28 16 28C22.6274 28 28 25.5228 28 20V10L16 4Z" fill="#10b981"/>
+                    <path d="M16 12V22M12 16L16 20L20 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>EcoRutas </span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Volver al inicio</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="planificacion-hero">
+        <div class="container">
+            <a href="index.html" class="back-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M5 12l7 7m-7-7l7-7"/>
+                </svg>
+                Volver
+            </a>
+            <h1 class="section-title" style="margin-bottom: 16px;">Planificación Inteligente de Rutas</h1>
+            <p class="section-description" style="max-width: 100%;">Cómo diseñamos rutas de recolección optimizadas considerando topografía, restricciones vehiculares, normatividad colombiana y frecuencias por estrato socioeconómico.</p>
+        </div>
+    </section>
+
+    <!-- Proceso de Planificación -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div class="proceso-container">
+                <h2 style="margin-bottom: 40px; font-size: 32px; font-weight: 800; text-align: center;">Proceso de Planificación Paso a Paso</h2>
+                
+                <!-- Paso 1 -->
+                <div class="proceso-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Captura y Análisis de Datos Territoriales</h3>
+                        <p>Recopilamos información geográfica del municipio utilizando sistemas de información geográfica (GIS), datos de población por estrato, ubicación de vías, topografía y restricciones de acceso vehicular.</p>
+                        <div class="step-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>Cartografía digital</strong>
+                                    <p style="font-size: 13px; margin: 4px 0 0 0;">Mapas actualizados del municipio</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>Datos demográficos</strong>
+                                    <p style="font-size: 13px; margin: 4px 0 0 0;">Población por estrato</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="proceso-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Definición de Parámetros y Restricciones</h3>
+                        <p>Establecemos criterios de optimización basados en la normatividad colombiana (Decreto 2981/2013, Resolución CRA 720/2015), capacidad vehicular, frecuencias requeridas por estrato y restricciones de movilidad.</p>
+                        <div class="step-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                        <path d="M9 3v18"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>Frecuencias por estrato</strong>
+                                    <p style="font-size: 13px; margin: 4px 0 0 0;">Según normativa CRA 720</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>Capacidad vehicular</strong>
+                                    <p style="font-size: 13px; margin: 4px 0 0 0;">Tonelaje y dimensiones</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="proceso-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Aplicación de Algoritmos de Optimización</h3>
+                        <p>Utilizamos algoritmos avanzados como el Problema del Agente Viajero (TSP) y Algoritmos Genéticos para generar rutas que minimizan distancias, tiempo y costos, maximizando la cobertura del servicio.</p>
+                        <div class="algoritmo-visual">
+                            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Flujo del Algoritmo de Optimización</h4>
+                            <div class="algoritmo-flow">
+                                <div class="flow-box">Datos de entrada</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box">Algoritmo TSP</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box">Optimización genética</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box">Validación</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box">Rutas óptimas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 4 -->
+                <div class="proceso-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Validación y Ajustes</h3>
+                        <p>Las rutas generadas se validan considerando conocimiento local, retroalimentación de conductores y operadores, y se realizan ajustes finos para garantizar viabilidad operativa.</p>
+                        <div class="step-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>Validación en campo</strong>
+                                    <p style="font-size: 13px; margin: 4px 0 0 0;">Pruebas con conductores</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                        <polyline points="17 6 23 6 23 12"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>Análisis de KPIs</strong>
+                                    <p style="font-size: 13px; margin: 4px 0 0 0;">Métricas de desempeño</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 5 -->
+                <div class="proceso-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Implementación y Monitoreo Continuo</h3>
+                        <p>Las rutas se implementan en el sistema operativo y se monitorean continuamente mediante GPS y sensores IoT, permitiendo ajustes dinámicos según condiciones reales del terreno y tráfico.</p>
+                        <div class="step-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>Monitoreo 24/7</strong>
+                                    <p style="font-size: 13px; margin: 4px 0 0 0;">Seguimiento en tiempo real</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 20h9"/>
+                                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>Ajustes dinámicos</strong>
+                                    <p style="font-size: 13px; margin: 4px 0 0 0;">Optimización continua</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Criterios de Optimización -->
+    <section style="padding: 60px 0; background: var(--gray-ultralight);">
+        <div class="container">
+            <h2 style="margin-bottom: 16px; font-size: 32px; font-weight: 800; text-align: center;">Criterios de Optimización</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 48px; max-width: 700px; margin-left: auto; margin-right: auto;">Factores clave que consideramos para diseñar las rutas más eficientes</p>
+            
+            <div class="criterios-grid">
+                <div class="criterio-card">
+                    <h4>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        </svg>
+                        Minimización de distancias
+                    </h4>
+                    <ul>
+                        <li>Rutas más cortas posibles</li>
+                        <li>Reducción de kilometraje</li>
+                        <li>Ahorro en combustible</li>
+                        <li>Menor desgaste vehicular</li>
+                    </ul>
+                </div>
+
+                <div class="criterio-card">
+                    <h4>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        Optimización de tiempos
+                    </h4>
+                    <ul>
+                        <li>Jornadas laborales de 8 horas</li>
+                        <li>Reducción de tiempo muerto</li>
+                        <li>Consideración de tráfico</li>
+                        <li>Horarios optimizados</li>
+                    </ul>
+                </div>
+
+                <div class="criterio-card">
+                    <h4>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        Cumplimiento normativo
+                    </h4>
+                    <ul>
+                        <li>Frecuencias por estrato (CRA 720)</li>
+                        <li>Normativa ambiental vigente</li>
+                        <li>Reporte a la SSPD</li>
+                        <li>Trazabilidad del servicio</li>
+                    </ul>
+                </div>
+
+                <div class="criterio-card">
+                    <h4>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        Cobertura equitativa
+                    </h4>
+                    <ul>
+                        <li>Todos los sectores incluidos</li>
+                        <li>Frecuencias adecuadas</li>
+                        <li>Atención a zonas críticas</li>
+                        <li>Acceso a barrios informales</li>
+                    </ul>
+                </div>
+
+                <div class="criterio-card">
+                    <h4>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        Restricciones geográficas
+                    </h4>
+                    <ul>
+                        <li>Topografía de ladera</li>
+                        <li>Estado de vías</li>
+                        <li>Restricciones de acceso</li>
+                        <li>Dimensiones vehiculares</li>
+                    </ul>
+                </div>
+
+                <div class="criterio-card">
+                    <h4>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        Separación en la fuente
+                    </h4>
+                    <ul>
+                        <li>Rutas diferenciadas</li>
+                        <li>Residuos aprovechables</li>
+                        <li>Economía circular</li>
+                        <li>Cumplimiento Res. 1407/2018</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Antes y Después -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div class="ejemplo-visual">
+                <h2 style="margin-bottom: 16px; font-size: 32px; font-weight: 800; text-align: center;">Resultados de la Optimización</h2>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 48px;">Comparación entre el método tradicional y el sistema optimizado</p>
+                
+                <div class="ejemplo-grid">
+                    <div class="antes-despues">
+                        <h3 style="font-size: 24px; font-weight: 700; color: #ef4444; margin-bottom: 16px;">❌ Antes (Método Empírico)</h3>
+                        <div class="comparacion-box antes">
+                            <div class="comparacion-stat">
+                                <span>Distancia total:</span>
+                                <strong>45.8 km</strong>
+                            </div>
+                            <div class="comparacion-stat">
+                                <span>Tiempo promedio:</span>
+                                <strong>10.2 horas</strong>
+                            </div>
+                            <div class="comparacion-stat">
+                                <span>Consumo combustible:</span>
+                                <strong>38 litros</strong>
+                            </div>
+                            <div class="comparacion-stat">
+                                <span>Cobertura:</span>
+                                <strong>82%</strong>
+                            </div>
+                            <div class="comparacion-stat">
+                                <span>Costo operativo/mes:</span>
+                                <strong>$28,500,000</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="antes-despues">
+                        <h3 style="font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 16px;">✅ Después (Sistema Optimizado)</h3>
+                        <div class="comparacion-box despues">
+                            <div class="comparacion-stat">
+                                <span>Distancia total:</span>
+                                <strong style="color: var(--primary);">32.0 km (-30%)</strong>
+                            </div>
+                            <div class="comparacion-stat">
+                                <span>Tiempo promedio:</span>
+                                <strong style="color: var(--primary);">7.8 horas (-24%)</strong>
+                            </div>
+                            <div class="comparacion-stat">
+                                <span>Consumo combustible:</span>
+                                <strong style="color: var(--primary);">26 litros (-32%)</strong>
+                            </div>
+                            <div class="comparacion-stat">
+                                <span>Cobertura:</span>
+                                <strong style="color: var(--primary);">100% (+18%)</strong>
+                            </div>
+                            <div class="comparacion-stat">
+                                <span>Costo operativo/mes:</span>
+                                <strong style="color: var(--primary);">$19,800,000 (-31%)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: var(--primary-ultra-light); border-radius: 12px; padding: 24px; margin-top: 40px; text-align: center; border-left: 4px solid var(--primary);">
+                    <h4 style="font-size: 20px; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px;">💰 Ahorro anual estimado: $104,400,000 COP</h4>
+                    <p style="color: var(--text-light);">Basado en la reducción de costos operativos, combustible y mantenimiento vehicular</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4L4 10V20C4 25.5228 9.37258 28 16 28C22.6274 28 28 25.5228 28 20V10L16 4Z" fill="#10b981"/>
+                            <path d="M16 12V22M12 16L16 20L20 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>EcoRutas </span>
+                    </div>
+                    <p>Sistema digital de optimización de rutas de recolección de residuos sólidos para Yumbo.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EcoRutas . Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
